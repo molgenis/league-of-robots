@@ -24,6 +24,6 @@
 #          | awk '/^insmod/ {print $2}' \
 #          | sed -E 's|.*/||;s|\.ko\..*$||;s|-|_|g'
 #
-{% for allowed_kernel_module in modulejail_allowed_kernel_modules | default([]) %}
+{% for allowed_kernel_module in modulejail_allowed_kernel_modules %}
 {{ allowed_kernel_module }}
 {% endfor %}
