@@ -102,7 +102,7 @@ modulejail_allowed_kernel_modules: >-
             + modulejail_lustre_modules -%}
   {%- endif -%}
   {%- if inventory_hostname in groups['cluster'] | default([])
-      or inventory_hostname in groups['build_server'] -%}
+      or inventory_hostname in groups['build_server'] | default([]) -%}
     {%- set customized_allowed_kernel_modules = customized_allowed_kernel_modules
             + modulejail_container_modules -%}
   {%- endif -%}
