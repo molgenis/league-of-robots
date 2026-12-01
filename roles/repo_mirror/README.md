@@ -43,14 +43,13 @@ This role uses `files/patchcord_library/srm.key` key as a default key for the cr
     [repo@repo-primary /mnt/repos]$ ./3_clean_deploy_dead_links.sh
     [repo@repo-primary /mnt/repos]$ ./4_clean_unused_versions.sh
 
-## Fresh server installation
+## Fresh repo-server installation
 
 ### Prepare system
 
 The role generates an ed25519 key for `repo` user on the `primary`, then deliberately fails.
 The public key must be added to `users.yml` and `regular_users.yml` must be rerun on the
 `secondary` system.
-
 
 ### Systemd services
 
@@ -149,6 +148,41 @@ the original repository any more.
 Versions are stored by making copy (on write - reflink) into `1versions` folder at
 the end of each synchronization. This enforces that the actually used disk space
 is reduced to bare minimum.
+
+## Local repository of custom packages CPEL
+
+ 1. copy files to server
+    ```
+     user@home$ scp .rpm to [admin]@repo-primary:.
+    ```
+ 2. login to server
+    ```
+     user@home$ ssh [admin]@repo-primary
+     admin@repo-primary$ sudo mv *.rpm /mnt/repos
+     admin@repo-primary$ sudo chown repo:repo /mnt/repos/*.rpm
+    ```
+ 2. become repo user
+    ```
+     admin@repo-primary$ sudo -u repo bash
+    ```
+    set variable `_cpel_dir` and point it to `/mnt/repos/1versions/[distro]/cpel`
+    ```
+     repo@repo-primary$ _cpel_dir="/mnt/repos/0cache/alma9/cpel"
+     repo@repo-primary$ test -d "${_cpel_dir}/Packages" || mkdir -p "${_cpel_dir}/Packages"
+     repo@repo-primary$ mv /mnt/repos/*.rpm "${_cpel_dir}/Packages"
+     repo@repo-primary$ createrepo_c "${_cpel_dir}/"
+    ```
+ 3. Make version from this repository
+    **Note**: local repository does not have upstream source, and therefore it is
+    **missing the .repo configuration** file. Therefore you must additionally
+    **use `-M` argument for local repositories.**
+    ```
+     repo@repo-primary$ ./1_sync_repo_to_new_version.sh -d alma9 -r cpel -M
+    ```
+ 4. link stack to cpel
+    ```
+     repo@repo-primary$ ./2_new_repo_distribution.sh -s [stack_abbrevation] -d alma9 -r cpel
+    ```
 
 ## Debug
 
