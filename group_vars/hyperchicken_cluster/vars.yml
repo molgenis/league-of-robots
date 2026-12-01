@@ -33,18 +33,6 @@ subgroup_directories_auto_is_enabled: true
 use_ldap: true
 use_sssd: true
 ldap_domains:
-#  stack:
-#    uri: "ldaps://{{ stack_prefix }}-dai"
-#    base: "dc={{ stack_name }},dc=local"
-#    schema: rfc2307bis
-#    min_id: 1000
-#    max_id: 21999
-#    user_object_class: posixAccount
-#    user_name: uid
-#    user_ssh_public_key: sshPublicKey
-#    user_member_of: memberOf
-#    group_member: member
-#    create_ldap: true
   ladap:
     # must be FQDN or certificate authentication with LDAP server fails
     uri: ldaps://ladap.westeurope.cloudapp.azure.com
@@ -64,17 +52,6 @@ ldap_domains:
     # can change). Instead we use %U to make it stable, unique (/home/[uid])
     # and persistent across systems
     override_homedir: '/home/%U'
-  sram:
-    uri: ldaps://sv-sram.id.rug.nl
-    base: ou=sram-umcg,ou=users,o=id
-    schema: rfc2307bis
-    min_id: 70000000
-    max_id: 72999999
-    user_object_class: posixAccount
-    user_name: uid
-    user_ssh_public_key: sshPublicKey
-    user_member_of: groupMembership
-    group_member: member
   idvault:
     uri: ldaps://svrs.id.rug.nl
     base: ou=umcg,o=asds
@@ -88,6 +65,29 @@ ldap_domains:
     user_expiration_date: loginExpirationTime
     group_member: memberUid
     group_object_class: groupofnames
+#  stack:
+#    uri: "ldaps://{{ stack_prefix }}-dai"
+#    base: "dc={{ stack_name }},dc=local"
+#    schema: rfc2307bis
+#    min_id: 1000
+#    max_id: 21999
+#    user_object_class: posixAccount
+#    user_name: uid
+#    user_ssh_public_key: sshPublicKey
+#    user_member_of: memberOf
+#    group_member: member
+#    create_ldap: true
+#  sram:
+#    uri: ldaps://sv-sram.id.rug.nl
+#    base: ou=sram-umcg,ou=users,o=id
+#    schema: rfc2307bis
+#    min_id: 70000000
+#    max_id: 72999999
+#    user_object_class: posixAccount
+#    user_name: uid
+#    user_ssh_public_key: sshPublicKey
+#    user_member_of: groupMembership
+#    group_member: member
 cloud_image: AlmaLinux-9-GenericCloud-9.8-20260526
 availability_zone: nova
 enable_predictable_network_interface_names: true
@@ -162,8 +162,10 @@ regular_users:
   - name: 'umcg-molgenis'
     groups: ['users', 'umcg-atd', 'umcg-gsad']
 sudoers:
-  - who: ['%L-erdera']
+  - who: ['%L-erdera-dms']
     become: ['L-erdera-dm']
+  - who: ['%L-erds-dms']
+    become: ['L-erds-dm']
   - who: ['%L-gcc']
     become: ['L-gcc-dm']
   - who: ['%umcg-atd', '%umcg-gsad', '%umcg-gst']
@@ -206,6 +208,7 @@ lfs_mounts:
       - name: umcg-atd
       - name: umcg-gsad
       - name: L-erdera
+      - name: L-erds
       - name: L-gcc
     rw_machines: "{{ groups['user_interface'] + groups['deploy_admin_interface'] + groups['compute_node'] }}"
   - lfs: prm09
@@ -214,6 +217,7 @@ lfs_mounts:
       - name: umcg-atd
       - name: umcg-gsad
       - name: L-erdera
+      - name: L-erds
       - name: L-gcc
     rw_machines: "{{ groups['user_interface'] }}"
   - lfs: env09
