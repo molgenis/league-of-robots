@@ -97,6 +97,8 @@
       value: 0
     - name: net.ipv6.conf.all.forwarding
       value: 0
+    - name: net.ipv6.conf.all.disable_ipv6
+      value: "{% if inventory_hostname in groups['cluster'] | default([]) %}0{% else %}1{% endif %}"
     # FileSystems
     - name: fs.protected_symlinks
       value: 1
