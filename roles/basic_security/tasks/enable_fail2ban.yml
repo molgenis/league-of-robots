@@ -1,6 +1,6 @@
 ---
 # First install postfix to avoid issues with esmtp package
-- name: Install postfix (needed by fail2ban)
+- name: Install postfix (needed by fail2ban).
   ansible.builtin.package:
     name: "{{ item.name }}"
     state: "{{ item.state }}"
@@ -9,7 +9,21 @@
     - { name: "esmtp", state: "absent" }
   become: true
 
-- name: Ensure that postfix is running and enabled on boot
+- name: Configure inet_protocols in /etc/postfix/main.cfg.
+  ansible.builtin.lineinfile:
+    path: /etc/postfix/main.cf
+    state: present
+    insertafter: 'EOF'
+    regexp: 'inet_protocols = .*'
+    line: "inet_protocols = {{ postfix_inet_protocols }}"
+    owner: root
+    group: root
+    mode: '0644'
+  vars:
+    postfix_inet_protocols: "{% if basic_security_disable_ipv6 is true %}ipv4{% else %}all{% endif %}"
+  become: true
+
+- name: Ensure that postfix is running and enabled on boot.
   ansible.builtin.service:
     name: postfix
     state: started
