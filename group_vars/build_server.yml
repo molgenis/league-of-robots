@@ -22,6 +22,7 @@ yum_repos_deployed_on_clients:
 # Enable unprivileged user namespaces to allow container workloads.
 #
 basic_security_enable_unprivileged_user_namespaces: true
+basic_security_disable_ipv6: true
 #
 # Security hardening: block unused kernel modules from getting loaded.
 #
