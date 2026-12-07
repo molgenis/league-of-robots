@@ -6,7 +6,7 @@ which is deployed with the ```install_easybuild/``` role from the [ansible-pipel
 
 This ```module_usage_tracking``` role configures:
 
-* ```rsydlog``` on the DAIs to receive log messages tagged _ModuleUsageTracking_ and to store them in the log file.
+* ```rsyslog``` on the DAIs to receive log messages tagged _ModuleUsageTracking_ and to store them in the log file.
 * ```logrotate``` on the DAIs to rotate that log file.
 
 ### About the module_usage log file
