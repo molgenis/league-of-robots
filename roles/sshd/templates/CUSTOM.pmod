@@ -34,11 +34,20 @@ cipher@SSH = -*-CBC
 # For Key EXchange (KEX):
 #  * Disable NIST ecdh-sha2-nistp* algorithms (SECP* groups)
 #  * Disable diffie-hellman-group algorithms with < 4096 bits (FFDHE groups < 4096)
-#  * Enable sntrup761x25519-sha512@openssh.com (SNTRUP key_exchange).
+#  * Enable sntrup761x25519-sha512 and sntrup761x25519-sha512@openssh.com
 #    The post-quantum sntrup761 algorithm is already available in the OpenSSH suite
 #    and provides better security against attacks from quantum computers.
+#     * Add SNTRUP for "key_exchange"
+#     * X25519 is already present in the DEFAULT policy for "group"
+#     * SHA2-512 is already present in the DEFAULT policy for "hash"
+#  * Enable mlkem768x25519-sha256
+#    The post-quantum mlkem768 algorithm is already available in the OpenSSH suite
+#    and provides better security against attacks from quantum computers.
+#     * Add KEM-ECDH for "key_exchange"
+#     * Add MLKEM768-X25519 for "group"
+#     * SHA2-256 is already present in the DEFAULT policy for "hash"
 #
-group@SSH = -SECP256R1 -SECP521R1 -SECP384R1 -FFDHE-2048 -FFDHE-3072
-key_exchange@SSH = +SNTRUP
+key_exchange@SSH = +KEM-ECDH +SNTRUP
+group@SSH = -SECP256R1 -SECP521R1 -SECP384R1 -FFDHE-2048 -FFDHE-3072 +MLKEM768-X25519
 mac@SSH = -HMAC-SHA1*
 sign@SSH = -ECDSA-*
