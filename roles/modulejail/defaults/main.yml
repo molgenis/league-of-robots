@@ -1,5 +1,5 @@
 ---
-modulejail_version: 1.6.2
+modulejail_version: 1.6.3
 modulejail_release: 1
 modulejail_allowlist: allowlist.conf
 modulejail_blocklist: modulejail-blocklist.conf

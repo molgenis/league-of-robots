@@ -23,11 +23,10 @@ motd: "To solve or not to solve, that's the question."
 # Cluster classification (used by `logs` and `login` roles)
 #
 cluster_class: 'development'
-
+modulejail_enforce: true
 # Install auto-subgroup generate scripts
 # depending on having `ladap` in `ldap_domains`
 subgroup_directories_auto_is_enabled: true
-
 #
 # Ldap settings
 #
@@ -163,8 +162,10 @@ regular_users:
   - name: 'umcg-molgenis'
     groups: ['users', 'umcg-atd', 'umcg-gsad']
 sudoers:
-  - who: ['%L-erdera']
+  - who: ['%L-erdera-dms']
     become: ['L-erdera-dm']
+  - who: ['%L-erds-dms']
+    become: ['L-erds-dm']
   - who: ['%L-gcc']
     become: ['L-gcc-dm']
   - who: ['%umcg-atd', '%umcg-gsad', '%umcg-gst']
@@ -207,6 +208,7 @@ lfs_mounts:
       - name: umcg-atd
       - name: umcg-gsad
       - name: L-erdera
+      - name: L-erds
       - name: L-gcc
     rw_machines: "{{ groups['user_interface'] + groups['deploy_admin_interface'] + groups['compute_node'] }}"
   - lfs: prm09
@@ -215,6 +217,7 @@ lfs_mounts:
       - name: umcg-atd
       - name: umcg-gsad
       - name: L-erdera
+      - name: L-erds
       - name: L-gcc
     rw_machines: "{{ groups['user_interface'] }}"
   - lfs: env09
