@@ -159,6 +159,9 @@ all:
               security_group: "{{ stack_prefix }}_storage"
               nmstate_interface:
                 name: eno12409np1
+          disabled_network_interfaces:
+            - name: eno8303
+            - name: eno8403
           local_yum_repository: true # enable local yum repository for PERC CLI utility.
           perc_devices: true
           local_mounts:
@@ -351,6 +354,9 @@ all:
               security_group: "{{ stack_prefix }}_storage"
               nmstate_interface:
                 name: enp111s0f0np0 # altname ens2f0np0
+          disabled_network_interfaces:
+            - name: eno8303
+            - name: eno8403
           local_yum_repository: true # enable local yum repository for PERC CLI utility.
           perc_devices: true
           local_mounts:
