@@ -18,7 +18,29 @@ nhc_standalone was extended with additional `check_journalctl` check and a custo
 NHC_standalone roles is deployed to the specified target hosts via:
      `single_role_playbooks/nhc_standalone.yml`
 
-### configuration of `check_journalctl`
+### `nhc_loadavg`
+
+nhc_loadavg checks the systems each loadavg value >= SET_FACTOR x HWcores
+
+For example, setting
+
+`nhc_loadavg: [ '4', '2', '1' ]`
+
+means that warning will occur when loadavg is above
+   4x the core count on 1 min average
+   2x the core count on 5 min average
+   1x the core count on 15 min average
+
+Fields set to '', then associated loadavg check for that loadavg-period will not be checked.
+
+If `nhc_loadavg` is not set, then default values take over.
+
+Default values are set to [ '3', '2', '1' ]
+
+Disabling loadavg check on a system: `nhc_loadavg: [ '', '', '' ]`
+
+
+### `check_journalctl`
 
 Example stucture for `check_journalctl` configuration in `group_vars/{stack}/vars.yml`:
 
