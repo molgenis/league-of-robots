@@ -25,7 +25,7 @@ function check_journalctl()
     local TAG="${3:-CROND}"
     local PATTERNS="${4:-FAILED|status=[1-9]|exit code|segfault|fail|error}"
 
-    local IGNORE='(nsfail.sh|doesnotexist)'
+    local IGNORE='(nsfail.sh)'      # could be set to '(one|two|...)' to ignore more
     local MATCH
     local SINCE
     local LOGS
