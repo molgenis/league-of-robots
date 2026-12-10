@@ -288,6 +288,14 @@ all:
             - name: 'umcg-vipt'
           ssh_client_configs:
             - logs_library
+          # nhc_loadavg checks the systems each loadavg value >= SET_FACTOR x HWcores
+          # [ '4', '2', '1' ] means that warning will occur when loadavg is above
+          #    4x the core count on 1 min average
+          #    2x the core count on 5 min average
+          #    1x the core count on 15 min average
+          #  if '' field is set, then loadavg check for that loadavg-period will be skipped
+          #  default is set to [ '3', '2', '1' ]
+          nhc_loadavg: [ '', '', '2' ] # on chaperones we have simultaneous cronjobs, and will check only 15min
     nfs_server:
       hosts:
         wh-sai:
