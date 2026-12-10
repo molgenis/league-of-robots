@@ -67,12 +67,9 @@ all: # keys must be unique, i.e. only one 'hosts' per group
 import os
 
 from ansible.errors import AnsibleError, AnsibleParserError
-from ansible.module_utils.six import string_types
-from ansible.module_utils._text import to_native, to_text
-from ansible.module_utils.common._collections_compat import Mapping
-from ansible.module_utils.common._collections_compat import MutableMapping
+from ansible.module_utils.common.text.converters import to_native, to_text
+from collections.abc import Mapping, MutableMapping
 from ansible.plugins.inventory import BaseFileInventoryPlugin
-from ansible.module_utils.common._collections_compat import Mapping
 #
 # trust_as_template is only available in and required by ansible-core 2.19 and later.
 #
@@ -149,7 +146,7 @@ class InventoryModule(BaseFileInventoryPlugin):
 				for section in ['vars', 'children', 'hosts']:
 					if section in group_data:
 						# convert strings to dicts as these are allowed
-						if isinstance(group_data[section], string_types):
+						if isinstance(group_data[section], str):
 							group_data[section] = {group_data[section]: None}
 						if not isinstance(group_data[section], (MutableMapping, NoneType)):
 							raise AnsibleParserError('Invalid "%s" entry for "%s" group, requires a dictionary, found "%s" instead.' %
