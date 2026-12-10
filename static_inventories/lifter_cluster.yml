@@ -101,7 +101,7 @@ all:
                 destination: 172.23.60.0/24
           local_volume_extra:
             - name: apps
-              size: 300
+              size: 600
     user_interface:
       hosts:
         lifter:
