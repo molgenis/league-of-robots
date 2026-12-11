@@ -23,7 +23,6 @@ yum_repos_deployed_on_clients:
 # Security hardening.
 #
 basic_security_enable_unprivileged_user_namespaces: false
-basic_security_disable_ipv6: true
 modulejail_enforce: true
 additional_etc_hosts: []  # Do not add additional machines to /etc/hosts on data transfer servers.
 iptables_allow_icmp_inbound:
