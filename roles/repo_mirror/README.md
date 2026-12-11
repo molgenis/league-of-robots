@@ -142,12 +142,19 @@ Scripts deployed exclusively on the primary server
 The total size of the individual repositories varies, but can be easily 100GB or
 more. Therefore to save the space of the each version, the packages are downloaded
 to the `0cache/[distribution]` directory. And all the future synchronization
-update the entire structure every time - remove the packages which are not in
-the original repository any more.
+update this entire structure **every time** we (or hourly service) syncronizes
+upstream repository with cache.
 
 Versions are stored by making copy (on write - reflink) into `1versions` folder at
 the end of each synchronization. This enforces that the actually used disk space
 is reduced to bare minimum.
+
+If upstream repository removes a package, the same package will also be deleted from 0cache.
+If we made at least one version of the cache, which contains this (now deleted)
+package, then that version still holds it.
+
+In other words: files (packages) are deleted, when they are gone from both cache
+and versions.
 
 ## Local repository of custom packages CPEL
 
