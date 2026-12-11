@@ -4,7 +4,7 @@
     # Rotate log once a week keeping compressed logs with date extension for the last ~6 months
     #
     weekly
-    rotate 24
+    rotate 52
     compress
     delaycompress
     dateext
