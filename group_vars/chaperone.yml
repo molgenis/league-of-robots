@@ -1,4 +1,12 @@
 ---
+#
+# Security hardening.
+#
+basic_security_enable_unprivileged_user_namespaces: false
+modulejail_enforce: true
+#
+# Software installed with 'cluster' role.
+#
 cluster_common_packages:
   RedHat7:
     - bash-completion
