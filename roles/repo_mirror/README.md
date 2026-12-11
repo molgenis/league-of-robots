@@ -68,9 +68,9 @@ The public key must be added to `users.yml` and `regular_users.yml` must be reru
 
 ### Automatic hourly download
 
-Will fail because of an empty 0cache. So in order to prepare system for production
-it must be first populated distribution and repositories of what should actually
-be downloaded.
+Will fail because of an inital empty 0cache. So in order to prepare system for
+production, you must first populate repositories in each distribution - with
+_first download_.
 
 So on fresh system, run
 
