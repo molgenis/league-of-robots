@@ -14,13 +14,15 @@ baseurl={% for server in global_repo_servers %}https://{{ server.name }}:8443/{{
 {% else %}
 {% if yum_repo['baseurl'] is defined %}
 baseurl={{ yum_repo['baseurl'] }}
-{% endif %}
-{% if yum_repo['mirrorlist'] is defined %}
+  {% if yum_repo['baseurl'] is defined %}
+baseurl={{ yum_repo['baseurl'] }}
+  {% endif %}
+  {% if yum_repo['mirrorlist'] is defined %}
 mirrorlist={{ yum_repo['mirrorlist'] }}
-{% endif %}
-{% if yum_repo['metalink'] is defined %}
+  {% endif %}
+  {% if yum_repo['metalink'] is defined %}
 metalink={{ yum_repo['metalink'] }}
-{% endif %}
+  {% endif %}
 {% endif %}
 {% if yum_repo['gpgcheck'] | default(1) == 1 %}
 gpgcheck=1
