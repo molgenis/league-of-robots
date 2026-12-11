@@ -241,14 +241,7 @@ sequenceDiagram
         Remote ->> P0cache: Download all repositories every hour
         Remote ->> S0cache: Download all repositories every hour
     end
-    %%Note right of API: Validate items,<br/>charge payment
-    %%par Notify kitchen
-    %%    API->>Kitchen: New order ticket
-    %%and Confirm to customer
-    %%    API-->>App: Order accepted, ETA 30 min
-    %%end
     P0cache ->>P1versions: Hardlink latest cache version into versioned repo
-    %%API->>Admin: Request pickup
 
     loop rsync
         P1versions ->> S1versions: each repository version to secondary server
