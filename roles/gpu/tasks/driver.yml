@@ -70,7 +70,9 @@
   register: install_result
   failed_when: install_result.rc != 0
   changed_when: true
-  notify: reboot_by_gpu_role
+  notify:
+    - dracut
+    - reboot_by_gpu_role
   become: true
 
 - name: Disable NVIDIA GSP firmware.
