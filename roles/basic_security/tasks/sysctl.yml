@@ -40,10 +40,7 @@
   loop:
     # Kernel
     - name: kernel.yama.ptrace_scope
-      # value: 1
-      # Mitigation for CVE-2026-46333 a.k.a. ssh-keysign-pwn
-      # https://almalinux.org/blog/2026-05-15-ssh-keysign-pwn-cve-2026-46333/
-      value: 2
+      value: 1
     - name: kernel.kptr_restrict
       value: 1
     - name: kernel.randomize_va_space
@@ -97,6 +94,8 @@
       value: 0
     - name: net.ipv6.conf.all.forwarding
       value: 0
+    - name: net.ipv6.conf.all.disable_ipv6
+      value: "{% if inventory_hostname in groups['cluster'] | default([]) %}0{% else %}1{% endif %}"
     # FileSystems
     - name: fs.protected_symlinks
       value: 1

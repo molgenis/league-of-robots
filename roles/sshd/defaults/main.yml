@@ -10,16 +10,13 @@
 #  - Message Authentication Code (MAC) algorithms: ssh -Q mac
 #  - Key EXchange (KEX) algorithms: ssh -Q kex
 #  - Public key authentication algorithms: ssh -Q key
-# Note 1: dict key - e.g. rocky9 - must match with the value for os_distribution in group_vars/{{ stack_name }}/vars.yml
+# Note 1: dict key - e.g. alma9 - must match with the value for os_distribution in group_vars/{{ stack_name }}/vars.yml
 # Note 2: for EL >= 8 we follow system crypto policies.
 # Note 3: Ciphers and MACs can be combined in multiple ways, but in theory only Encrypt-then-MAC (EtM) should be used.
 #
 sshd_crypto_policies:
   oracle8:
     - DEFAULT
-  rocky9:
-    - CUSTOM
-    - CVE-2023-48795 # Terrapin Attack: https://terrapin-attack.com/
   alma9:
     - CUSTOM
     - CVE-2023-48795 # Terrapin Attack: https://terrapin-attack.com/
