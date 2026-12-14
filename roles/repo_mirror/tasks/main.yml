@@ -2,18 +2,27 @@
 - name: Determine primary repo server name
   ansible.builtin.set_fact:
     rm_primary_name: >-
-      {{ (global_repo_servers
+      {{ global_repo_servers
           | selectattr('primary', 'defined')
           | selectattr('primary')
           | map(attribute='name')
-          | list
-          | first) | default('', true) }}
+          | list }}
 
-- name: Fail if primary is missing
-  ansible.builtin.fail:
-    msg: >-
-      No global_repo_servers has "primary: true"
-  when: rm_primary_name | length == 0
+- name: Determine primary repo server name
+  ansible.builtin.set_fact:
+    rm_secondary_list: >-
+      {{ global_repo_servers
+          | map(attribute='name')
+          | difference(rm_primary_name)
+          | list }}
+
+- name: Validate repo server definitions
+  ansible.builtin.assert:
+    that:
+      - rm_primary_name | length == 1
+      - rm_secondary_list | length >= 1
+    fail_msg: >-
+      global_repo_servers must have *exactly* one primary and *at least* one secondary server
 
 - name: Determine whether this host is the primary
   ansible.builtin.set_fact:
