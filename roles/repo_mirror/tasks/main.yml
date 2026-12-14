@@ -8,7 +8,7 @@
           | map(attribute='name')
           | list }}
 
-- name: Determine primary repo server name
+- name: Determine secondary repo server list
   ansible.builtin.set_fact:
     rm_secondary_list: >-
       {{ global_repo_servers
