@@ -8,15 +8,15 @@ This role uses `files/patchcord_library/srm.key` key as a default key for the cr
 
 **! important !** Downloading, testing and deployment work is done on **primary** server ONLY!
 
-0. Login into primary server and become repo user
-
+ 0. Login into primary server and become repo user
+    ```
     [me@mac ~]$ ssh admin@spring+repo-primary
     [me@repo-primary ~]$ sudo -u repo bash
     [admin@repo-primary ~]$ cd /mnt/repos
+    ```
 
-
-1. Download packets into cache and automatically generate version with current timestamp
-
+ 1. Download packets into cache and automatically generate version with current timestamp
+    ```
     [repo@repo-primary /mnt/repos]$ # Option 1: for one specific repository
     [repo@repo-primary /mnt/repos]$ ./1_sync_repo_to_new_version.sh -d alma9 -r baseos &
         - Log file: /mnt/repos/logs/scripts/alma9/baseos/20260804-104418
@@ -30,18 +30,21 @@ This role uses `files/patchcord_library/srm.key` key as a default key for the cr
     ( press CTRL+c )
     [repo@repo-primary /mnt/repos]$ # Option 2: all repositories for entire distribution
     [repo@repo-primary /mnt/repos]$ ./1_sync_repo_to_new_version.sh -d alma9 &
+    ```
 
-2. Deploy a specific repository version to a stack
-
+ 2. Deploy a specific repository version to a stack
+    ```
     [repo@repo-primary /mnt/repos]$ # Option 1: for a stack's SPECIFIC repository deploy the specific version
     [repo@repo-primary /mnt/repos]$ ./2_new_repo_distribution.sh -s nb -d alma9 -r perun -v 20260804-112904
     [repo@repo-primary /mnt/repos]$ # Option 2: for a stack's ALL repositories deploy the specific version
     [repo@repo-primary /mnt/repos]$ ./2_new_repo_distribution.sh -s nb -d alma9 -r ALL -v 20260804-112904
+    ```
 
-3. Cleaning up dead links
-
+ 3. Cleaning up dead links
+    ```
     [repo@repo-primary /mnt/repos]$ ./3_clean_deploy_dead_links.sh
     [repo@repo-primary /mnt/repos]$ ./4_clean_unused_versions.sh
+    ```
 
 ## Fresh repo-server installation
 
