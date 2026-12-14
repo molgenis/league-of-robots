@@ -49,7 +49,7 @@ regular_users:
 #
 # Cluster classification (used by `logs` and `login` roles)
 #
-cluster_class: 'development'
+cluster_class: 'research'
 
 use_ldap: false
 create_ldap: false
