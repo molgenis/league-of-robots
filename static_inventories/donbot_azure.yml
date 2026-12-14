@@ -4,7 +4,7 @@ all:
     controller_api:
       hosts:
         localhost:
-    ldap_server:
+    lsaai_server:
       hosts:
         # LsAai lDAP
         ladap:
@@ -68,14 +68,12 @@ all:
             - ANY
           perun_facility_name: "umcg-gcc"
           perun_service_whitelist: "ldap_lsaai"
-administration:
-cluster:
+ldap_server:
   children:
-    compute_node:
-    administration:
+    ladap:
 donbot_azure:
   children:
     controller_api:
-    cluster:
+    lsaai_server:
     ldap_server:
 ...

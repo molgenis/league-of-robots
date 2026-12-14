@@ -7,7 +7,7 @@
 
 - name: '###==-> Roles for standalone LDAP servers. <-==###'
   hosts:
-    - ldap_server
+    - lsaai_server
   roles:
     - interfaces
     - iptables

@@ -117,7 +117,7 @@
 
 #
 # We disable every line in extra sshd config files,
-# but do keep these files to prevent a dnf update from recreting them.
+# but do keep these files to prevent a dnf update from recreating them.
 #
 - name: Disable every line in extra sshd config files we do not want to use.
   ansible.builtin.replace:

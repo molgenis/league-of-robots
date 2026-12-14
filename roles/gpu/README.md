@@ -40,6 +40,20 @@ and can be found in the folder
 
 ## Known issues and workarounds
 
+#### Updating the driver
+
+In order to update the driver, the kernel modules for the previouly installed version must be unloaded before you can redeploy this role.
+
+Make sure no jobs / processes are using any of the GPUs on a machine and then
+
+```bash
+systemctl stop nvidia-persistenced.service
+modprobe -r nvidia_uvm
+modprobe -r nvidia_drm
+modprobe -r nvidia_modeset
+modprobe -r nvidia
+```
+
 #### Finding the correct number of GPUs
 
 `gpu_count` is required to install the driver, since any other `automatic` detection is failing sooner or later.

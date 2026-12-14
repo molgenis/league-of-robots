@@ -1,4 +1,11 @@
 ---
+#
+# Security hardening.
+#
+basic_security_disable_ipv6: true
+#
+# Signed host keys.
+#
 ssh_host_signer_ca_keypair_dir: "ssh-host-ca"
 ssh_host_signer_ca_private_key: "{{ ssh_host_signer_ca_keypair_dir }}/{{ stack_name }}-ca"
 ssh_host_signer_key_types: '.*(rsa|ed25519).*'

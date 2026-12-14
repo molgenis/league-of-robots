@@ -16,10 +16,6 @@ yum_repos_deployed_on_clients:
               | selectattr('tags', 'defined')
               | selectattr('tags', 'intersect', ['core', 'epel', 'rsyslog', 'jenkins'])
               | map(attribute='id') }}"
-  rocky9: "{{ yum_repos['rocky9']
-              | selectattr('tags', 'defined')
-              | selectattr('tags', 'intersect', ['core', 'epel', 'security', 'rsyslog', 'jenkins'])
-              | map(attribute='id') }}"
 #
 # Security hardening.
 #

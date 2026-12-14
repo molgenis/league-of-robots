@@ -11,6 +11,13 @@ basic_security_enable_unprivileged_user_namespaces: true
 #
 basic_security_fail2ban_enabled: false
 #
+# On HPC cluster machines behind the jumphost we do not disable IPv6 completely,
+# because some bioinformatics software will fail to compile due to tests that need IPv6 support.
+# On such machines we keep IPv6 enabled, but restrict access to "localhost" using the firewall,
+# which is enough to satisfy the tests and complete the builds.
+#
+basic_security_disable_ipv6: false
+#
 # Configure limited subset of repos: Only relevant for cluster machines that do not use Pulp for repo management:
 # E.g. they must have
 #      repo_manager: 'none'
@@ -28,9 +35,5 @@ yum_repos_deployed_on_clients:
   alma9: "{{ yum_repos['alma9']
               | selectattr('tags', 'defined')
               | selectattr('tags', 'intersect', ['core', 'epel', 'rsyslog', 'irods'])
-              | map(attribute='id') }}"
-  rocky9: "{{ yum_repos['rocky9']
-              | selectattr('tags', 'defined')
-              | selectattr('tags', 'intersect', ['core', 'epel', 'security', 'rsyslog', 'irods'])
               | map(attribute='id') }}"
 ...

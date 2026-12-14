@@ -3,7 +3,7 @@ stack_prefix: 'db'
 stack_domain: 'donbot'
 stack_name: "{{ stack_domain }}_azure"  # stack_name must match the name of the folder that contains this vars.yml file.
 stack_dtap_state: development
-os_distribution: 'rocky9'
+os_distribution: 'alma9'
 repo_manager: 'none'
 modulejail_enforce: true  # Security hardening: block unused kernel modules from getting loaded.
 #
@@ -18,10 +18,6 @@ yum_repos_deployed_on_clients:
               | selectattr('tags', 'defined')
               | selectattr('tags', 'intersect', ['core', 'epel', 'rsyslog', 'ltb', 'perun'])
               | map(attribute='id') }}"
-  rocky9: "{{ yum_repos['rocky9']
-              | selectattr('tags', 'defined')
-              | selectattr('tags', 'intersect', ['core', 'epel', 'security', 'rsyslog', 'ltb', 'perun'])
-              | map(attribute='id') }}"
 # Cluster classification (used by `logs` and `login` roles)
 cluster_class: 'development'
 # Azure
@@ -30,11 +26,11 @@ azure_networks:
     cidr: '10.10.1.0/24'
     create: true
 azure_image:
-  rocky9:
-    offer: 'rockylinux-x86_64'
-    publisher: 'resf'
-    sku: '9-base'
-    version: 'latest'
+  alma9:
+    offer: 'almalinux-x86_64'
+    publisher: 'almalinux'
+    sku: '9-gen2'
+    version: '9.8.2026090701'
 azure_resource_group: "{{ stack_name }}"
 
 # NHC extras - you can use

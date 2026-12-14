@@ -7,5 +7,5 @@ stack_hosts_created_in_azure: "{{ hostvars
     | json_query('* | [?azure_flavor] | [].inventory_hostname')
     | flatten
     | unique }}"
-cloud_user: centos # Azure rocky9 images have by default set default user to centos
+cloud_user: centos # Azure images have by default set default user to centos
 ...

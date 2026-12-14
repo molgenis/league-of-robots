@@ -1,0 +1,24 @@
+---
+cluster_common_packages:
+  RedHat9:
+    - bc
+    - bzip2
+    - curl
+    - dos2unix
+    - git
+    - git-core
+    - gnutls
+    - lsof
+    - nano
+    - openssl
+    - perl      # perun
+    - rsync
+    - screen
+    - strace
+    - tmux
+    - unzip
+    - urw-base35-fonts
+    - vim
+    - wget
+    - yum-utils
+...
