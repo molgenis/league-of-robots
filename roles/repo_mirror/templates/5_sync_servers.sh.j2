@@ -34,6 +34,7 @@ while getopts "nqv:" o; do
 done
 
 case "${_verbose}" in
+   0) _out=() ;;
    1) _out=() ;;
    2) _out=(--info=progress2) ;;
 esac
