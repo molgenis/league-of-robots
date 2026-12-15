@@ -104,7 +104,7 @@ function _download_and_version(){
    if ! grep -qsF "[${2}]" "${_main}/dnf/repos.d/${1}/"*.repo; then
       echo "  Skipping: ${1}/${2} has no .repo files"
       return 0
-    fi
+   fi
 
    if dnf reposync \
          --conf "${_main}/dnf/repos.d/${1}.conf" \

@@ -26,7 +26,7 @@
 
 - name: Determine whether this host is the primary
   ansible.builtin.set_fact:
-    rm_repo_is_primary: "{{ rm_primary_name == inventory_hostname }}"
+    rm_repo_is_primary: "{{ rm_primary_name | first == inventory_hostname }}"
 
 - name: Show primary host
   ansible.builtin.debug:

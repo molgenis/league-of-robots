@@ -43,6 +43,18 @@ cd "${_main}"
 
 for _each_os in $(cd 1versions/; find . -mindepth 1 -maxdepth 1 -type d -printf '%P\n'); do
    for _each_repo in $(cd "1versions/${_each_os}"; find . -mindepth 1 -maxdepth 1 -type d -printf '%P\n'); do
+      # first sync 0cache for repos managed by us (CPEL)
+      if ! grep -qsF "[${_each_repo}]" "${_main}/dnf/repos.d/${_each_os}/"*.repo; then
+         echo "  Syncing 0cache for '${_each_os}/${_each_repo}' repository, as it is managed by us (missing dnf/repos.d/${_each_os}/${_each_repo}.repo file)"
+         _src="0cache/${_each_os}/${_each_repo}/"
+         _dst="${_remote_sys}/${_src}"
+         _cmd="rsync "${_ssh_opts[@]}" "${_opts[@]}" "${_out[@]}" "${_src}/" "${_dst}/""
+         if [[ "${_verbose}" -eq "1" ]]; then echo -n "."
+         elif [[ "${_verbose}" -ge "2" ]]; then echo -e "\t${_cmd}"
+         fi
+         eval "${_cmd}"
+      fi
+      # then syncronize all the versions and hardlink them against 0cache
       for _each_timestamp in $(cd "1versions/${_each_os}/${_each_repo}"; find . -mindepth 1 -maxdepth 1 -type d -printf '%P\n'); do
          _src="1versions/${_each_os}/${_each_repo}/${_each_timestamp}"
          _dst="${_remote_sys}/${_src}"
