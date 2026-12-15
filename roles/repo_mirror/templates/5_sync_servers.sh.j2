@@ -42,30 +42,36 @@ esac
 mountpoint -q "${_main}" || { echo "${_main} not mounted" >&2; exit 1; }
 cd "${_main}"
 
+! test -d "${_main}/logs/cli" && mkdir "${_main}/logs/cli"
+_time="$(date +%Y%m%d-%H%M%S)"
+echo "${_time} running ${0} ${*}" >> "${_main}/logs/cli/$(basename ${0}).log"
+
 for _each_os in $(cd 1versions/; find . -mindepth 1 -maxdepth 1 -type d -printf '%P\n'); do
+   [[ "${_verbose}" -ge "1" ]] && echo "- ${_each_os}"
    for _each_repo in $(cd "1versions/${_each_os}"; find . -mindepth 1 -maxdepth 1 -type d -printf '%P\n'); do
+      [[ "${_verbose}" -ge "1" ]] && echo "  - ${_each_repo}"
       # first sync 0cache for repos managed by us (CPEL)
       if ! grep -qsF "[${_each_repo}]" "${_main}/dnf/repos.d/${_each_os}/"*.repo; then
-         [[ "${_verbose}" -gt "1" ]] && echo "  Syncing 0cache for '${_each_os}/${_each_repo}' repository, as it is managed by us (missing dnf/repos.d/${_each_os}/${_each_repo}.repo file)"
+         [[ "${_verbose}" -ge "1" ]] && echo "    first syncing 0cache for '${_each_os}/${_each_repo}' repository - assuming it is managed by us"
+         [[ "${_verbose}" -ge "1" ]] && echo "    since configuration file dnf/repos.d/${_each_os}/${_each_repo}.repo is missing"
          _src="0cache/${_each_os}/${_each_repo}/"
          _dst="${_remote_sys}/${_src}"
          _cmd="rsync "${_ssh_opts[@]}" "${_opts[@]}" "${_out[@]}" "${_src}/" "${_dst}/""
-         if [[ "${_verbose}" -eq "1" ]]; then echo -n "."
-         elif [[ "${_verbose}" -ge "2" ]]; then echo -e "\t${_cmd}"
-         fi
+         [[ "${_verbose}" -ge "2" ]] && echo -e "    ${_cmd}"
          eval "${_cmd}"
       fi
       # then syncronize all the versions and hardlink them against 0cache
+      [[ "${_verbose}" -ge "1" ]] && echo -n "    "
       for _each_timestamp in $(cd "1versions/${_each_os}/${_each_repo}"; find . -mindepth 1 -maxdepth 1 -type d -printf '%P\n'); do
+         [[ "${_verbose}" -ge "1" ]] && echo -n "${_each_timestamp} "
          _src="1versions/${_each_os}/${_each_repo}/${_each_timestamp}"
          _dst="${_remote_sys}/${_src}"
          _cmd="rsync "${_ssh_opts[@]}" "${_opts[@]}" "${_out[@]}" "${_src}/" "${_dst}/" --link-dest="../../../../0cache/${_each_os}/${_each_repo}" --exclude=repodata/"
-         if [[ "${_verbose}" -eq "1" ]]; then echo -n "."
-         elif [[ "${_verbose}" -gt "1" ]]; then echo -e "\t${_cmd}"
-         fi
+         [[ "${_verbose}" -ge "2" ]] && echo -e "    ${_cmd}"
          eval "${_cmd}"
       done
-      [[ "${_verbose}" -gt "1" ]] && echo -e "\t prunning unused versions ..."
+      [[ "${_verbose}" -ge "1" ]] && echo ""
+      [[ "${_verbose}" -ge "2" ]] && echo -e "    prunning unused versions ..."
       eval rsync "${_ssh_opts[@]}" \
          -d --delete --existing --ignore-existing --numeric-ids --timeout=120 \
          "1versions/${_each_os}/${_each_repo}/" \
@@ -74,7 +80,7 @@ for _each_os in $(cd 1versions/; find . -mindepth 1 -maxdepth 1 -type d -printf 
    done
 done
 
-[[ "${_verbose}" -gt "1" ]] && echo "Syncing 2deploy ... "
+[[ "${_verbose}" -ge "2" ]] && echo "Syncing 2deploy ... "
 # With regular 'rsync ... 2deploy/ ${_remote_sys}/2deploy/" will fail, because
 # links that are pointing outside of the 2deploy, like
 #    ../../1versions/alma9/...
@@ -86,4 +92,4 @@ done
 #
 # eval, to correctly handle opts=() with escaped \"quotes\"
 eval rsync "${_ssh_opts[@]}" "${_opts[@]}" "${_out[@]}" --include='/2deploy/***' --exclude='*' "./" "${_remote_sys}/"
-[[ "${_verbose}" -gt "0" ]] && echo "Successfully finished syncing servers."
+[[ "${_verbose}" -ge "1" ]] && echo "Successfully finished syncing servers."
