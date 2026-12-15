@@ -45,7 +45,7 @@ for _each_os in $(cd 1versions/; find . -mindepth 1 -maxdepth 1 -type d -printf 
    for _each_repo in $(cd "1versions/${_each_os}"; find . -mindepth 1 -maxdepth 1 -type d -printf '%P\n'); do
       # first sync 0cache for repos managed by us (CPEL)
       if ! grep -qsF "[${_each_repo}]" "${_main}/dnf/repos.d/${_each_os}/"*.repo; then
-         echo "  Syncing 0cache for '${_each_os}/${_each_repo}' repository, as it is managed by us (missing dnf/repos.d/${_each_os}/${_each_repo}.repo file)"
+         [[ "${_verbose}" -gt "1" ]] && echo "  Syncing 0cache for '${_each_os}/${_each_repo}' repository, as it is managed by us (missing dnf/repos.d/${_each_os}/${_each_repo}.repo file)"
          _src="0cache/${_each_os}/${_each_repo}/"
          _dst="${_remote_sys}/${_src}"
          _cmd="rsync "${_ssh_opts[@]}" "${_opts[@]}" "${_out[@]}" "${_src}/" "${_dst}/""
@@ -60,11 +60,11 @@ for _each_os in $(cd 1versions/; find . -mindepth 1 -maxdepth 1 -type d -printf 
          _dst="${_remote_sys}/${_src}"
          _cmd="rsync "${_ssh_opts[@]}" "${_opts[@]}" "${_out[@]}" "${_src}/" "${_dst}/" --link-dest="../../../../0cache/${_each_os}/${_each_repo}" --exclude=repodata/"
          if [[ "${_verbose}" -eq "1" ]]; then echo -n "."
-         elif [[ "${_verbose}" -ge "2" ]]; then echo -e "\t${_cmd}"
+         elif [[ "${_verbose}" -gt "1" ]]; then echo -e "\t${_cmd}"
          fi
          eval "${_cmd}"
       done
-      if [[ "${_verbose}" -ge "2" ]]; then echo -e "\t prunning unused versions ..."; fi
+      [[ "${_verbose}" -gt "1" ]] && echo -e "\t prunning unused versions ..."
       eval rsync "${_ssh_opts[@]}" \
          -d --delete --existing --ignore-existing --numeric-ids --timeout=120 \
          "1versions/${_each_os}/${_each_repo}/" \
@@ -73,7 +73,7 @@ for _each_os in $(cd 1versions/; find . -mindepth 1 -maxdepth 1 -type d -printf 
    done
 done
 
-if [[ "${_verbose}" -gt "0" ]]; then echo "Syncing 2deploy ... "; fi
+[[ "${_verbose}" -gt "1" ]] && echo "Syncing 2deploy ... "
 # With regular 'rsync ... 2deploy/ ${_remote_sys}/2deploy/" will fail, because
 # links that are pointing outside of the 2deploy, like
 #    ../../1versions/alma9/...
@@ -85,4 +85,4 @@ if [[ "${_verbose}" -gt "0" ]]; then echo "Syncing 2deploy ... "; fi
 #
 # eval, to correctly handle opts=() with escaped \"quotes\"
 eval rsync "${_ssh_opts[@]}" "${_opts[@]}" "${_out[@]}" --include='/2deploy/***' --exclude='*' "./" "${_remote_sys}/"
-if [[ "${_verbose}" -gt "0" ]]; then echo "Successfully finished syncing servers."; fi
+[[ "${_verbose}" -gt "0" ]] && echo "Successfully finished syncing servers."
