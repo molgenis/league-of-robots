@@ -58,10 +58,18 @@
     patterns: '*.repo'
   register: yum_repo_configs
 
-- name: Remove *.repo files from /etc/yum.repos.d/ that do not correspond to our Pulp repos.
-  ansible.builtin.file:
+#
+# We disable every line in *.repo config files we don't want to use,
+# but do keep these files to prevent a dnf update from recreating them.
+#
+- name: Disable every line in *.repo files from /etc/yum.repos.d/ that do not correspond to our Pulp repos.
+  ansible.builtin.replace:
     path: "{{ item }}"
-    state: absent
+    owner: root
+    group: root
+    mode: '0640'
+    regexp: '^([^#\n][^\n]*)$'
+    replace: '#\1'
   loop: "{{ yum_repo_configs.files | map(attribute='path') | list }}"
   vars:
     pulp_repo_names: "{{ pulp_repos[os_distribution] | map(attribute='name') | list }}"
@@ -71,6 +79,7 @@
 - name: Remove RHN/SpaceWalk if it was installed.
   ansible.builtin.package:
     state: absent
+    update_cache: true
     name:
       - rhn-client-tools
       - rhn-check
