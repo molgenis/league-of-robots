@@ -62,7 +62,7 @@ while getopts ${OPTSTRING} opt; do
   esac
 done
 
-# Check is options make sense
+# Check if options make sense
 if ${_cache_only}; then
    # -0 is not compatible with -d or -r
    if [[ -n "${_do_os_distribution}" || -n "${_do_repos}" ]]; then
