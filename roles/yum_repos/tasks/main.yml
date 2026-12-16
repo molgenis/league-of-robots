@@ -59,21 +59,25 @@
   register: yum_repos_find_result
 
 #
-# Delete other *.repo files only after all "new" *.repo files were deployed successfully.
+# We disable every line in *.repo config files we don't want to use,
+# but do keep these files to prevent a dnf update from recreating them.
 #
-- name: "Remove {{ yum_repos_repo_config_dir }}/*.repo files that do not match repos configured for this host."
-  ansible.builtin.file:
+- name: "Disable every line in {{ yum_repos_repo_config_dir }}/*.repo files that do not match repos configured for this host."
+  ansible.builtin.replace:
     path: "{{ repo_config_file }}"
-    state: absent
+    owner: root
+    group: root
+    mode: '0640'
+    regexp: '^([^#\n][^\n]*)$'
+    replace: '#\1'
   loop: "{{ yum_repos_find_result['files'] | map(attribute='path') }}"
   loop_control:
     label: "{{ repo_config_file }}"
     loop_var: repo_config_file
-  when: repo_config_file | basename
+  when: repo_config_file | basename | regex_replace('.repo$','')
         not in yum_repos[os_distribution]
                | selectattr('id', 'in', yum_repos_deployed_on_clients[os_distribution])
                | map(attribute='id')
-               | map('regex_replace', '^(.*)$', '\\1.repo')
                | sort
                | unique
   become: true
