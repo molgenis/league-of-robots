@@ -107,6 +107,121 @@
     - 'restart_httpd'
   become: true
 
+- name: Find extra config files for Apache web server modules we do not need in /etc/httpd/conf.modules.d/.
+  ansible.builtin.find:
+    paths: '/etc/httpd/conf.modules.d'
+    use_regex: true
+    patterns:
+      - 00-brotli.conf
+      - 00-dav.conf
+      - 00-lua.conf
+      - 00-optional.conf
+      - 00-proxy.conf
+      - 01-cgi.conf
+      - 10-h2.conf
+      - 10-proxy_h2.conf
+  register: found_extra_httpd_configs
+  become: true
+
+#
+# We disable every line in extra httpd config files loading additional modules,
+# but do keep these files to prevent a dnf update from recreating them.
+#
+- name: Disable every line in extra Apache web server config files for modules we do not want to use.
+  ansible.builtin.replace:
+    path: "{{ item }}"
+    owner: root
+    group: root
+    mode: '0644'
+    regexp: '^([^#][^\n]*)$'
+    replace: '#\1'
+  loop: "{{ found_extra_httpd_configs['files'] | map(attribute='path') | list }}"
+  notify: restart_httpd
+  become: true
+
+- name: Disable Apache web server modules we do not need in /etc/httpd/conf.modules.d/00-base.conf.
+  ansible.builtin.replace:
+    path: '/etc/httpd/conf.modules.d/00-base.conf'
+    owner: root
+    group: root
+    mode: '0644'
+    regexp: '^(\s*LoadModule\s+{{ item }}[^\n]*)$'
+    replace: '#\1'
+  loop:
+    - access_compat_module
+    - actions_module
+    - allowmethods_module
+    - auth_basic_module
+    - auth_digest_module
+    - authn_anon_module
+    - authn_core_module
+    - authn_dbd_module
+    - authn_dbm_module
+    - authn_file_module
+    - authn_socache_module
+    - authz_dbd_module
+    - authz_dbm_module
+    - authz_groupfile_module
+    - authz_host_module
+    - authz_owner_module
+    - authz_user_module
+    - cache_module
+    - cache_disk_module
+    - cache_socache_module
+    - data_module
+    - dbd_module
+    - deflate_module
+    - dumpio_module
+    - echo_module
+    - env_module
+    - expires_module
+    - ext_filter_module
+    - filter_module
+    - headers_module
+    - include_module
+    - info_module
+    - logio_module
+    - macro_module
+    - negotiation_module
+    - remoteip_module
+    - reqtimeout_module
+    - request_module
+    - slotmem_plain_module
+    - slotmem_shm_module
+    - socache_dbm_module
+    - socache_memcache_module
+    - socache_redis_module
+    - status_module
+    - substitute_module
+    - suexec_module
+    - unique_id_module
+    - userdir_module
+    - version_module
+    - vhost_alias_module
+    - watchdog_module
+  notify: restart_httpd
+  become: true
+
+#
+# We disable every line in extra httpd config files,
+# but do keep these files to prevent a dnf update from recreating them.
+#
+- name: Disable every line in extra Apache web server config files we do not want to use.
+  ansible.builtin.replace:
+    path: "/etc/httpd/conf.d/{{ item }}"
+    owner: root
+    group: root
+    mode: '0644'
+    regexp: '^([^#][^\n]*)$'
+    replace: '#\1'
+  loop:
+    - almalinux-snipolicy.conf
+    - autoindex.conf
+    - userdir.conf
+    - welcome.conf
+  notify: restart_httpd
+  become: true
+
 - name: 'Configure SSL options in /etc/httpd/conf.d/ssl.conf'
   ansible.builtin.lineinfile:
     path: '/etc/httpd/conf.d/ssl.conf'
