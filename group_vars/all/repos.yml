@@ -202,6 +202,16 @@ yum_repos:
       tags:
         - distro
         - extras
+    - id: testing
+      name: AlmaLinux 9 - Testing
+      baseurl: https://vault.almalinux.org/$releasever/testing/$basearch/os/
+      enabled: 0
+      repo_server_download: true
+      gpgcheck: 1
+      gpgkey: file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9
+      tags:
+        - distro
+        - testing
     #
     # EPEL
     #

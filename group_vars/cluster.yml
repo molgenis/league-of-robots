@@ -34,6 +34,6 @@ yum_repos_deployed_on_clients:
               | map(attribute='id') }}"
   alma9: "{{ yum_repos['alma9']
               | selectattr('tags', 'defined')
-              | selectattr('tags', 'intersect', ['core', 'epel', 'rsyslog', 'irods'])
+              | selectattr('tags', 'intersect', ['core', 'testing', 'epel', 'rsyslog', 'irods'])
               | map(attribute='id') }}"
 ...
