@@ -134,13 +134,13 @@ pip3 install netaddr
 pip3 install passlib
 pip3 install cryptography # in order to run SRM (repository management roles, which call community.crypto.x509_certificate)
 #
-# Package dnspython is required for Ansible lookup plugin community.general.dig
+# The dnspython package is required for Ansible lookup plugin community.general.dig.
 #
 pip3 install dnspython
 #
-# Optional: install Ansible and the Ansible linter with pip.
-# You may skip this step if you already installed Ansible by other means.
-# E.g. with HomeBrew on macOS, with yum or dnf on Linux, etc.
+# The jmespath package is required for Ansible community.general.json_query tasks.
+#
+pip3 install jmespath
 #
 # Ansible core 2.18 from Ansible 11.x is latest version compatible with Mitogen.
 # Ansible core 2.16 from Ansible 9.x is latest version compatible with Python 3.6.x on CentOS 7.x.
