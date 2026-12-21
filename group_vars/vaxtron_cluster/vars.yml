@@ -43,6 +43,7 @@ slurm_qos_limit_fractions:
 # Cluster classification (used by `logs` and `login` roles)
 #
 cluster_class: 'research'
+modulejail_enforce: true
 repo_manager: 'pulp'
 os_distribution: 'alma9'
 os_minorversion: '.8'
