@@ -55,6 +55,10 @@ external_jumphosts:
     hosts:
       - hostname: tunnel
         network: vlan16
+  - group: lifter_cluster
+    hosts:
+      - hostname: lt-portal
+        network: external-v4
   - group: wingedhelix_cluster
     hosts:
       - hostname: wh-porch
