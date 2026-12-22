@@ -34,6 +34,7 @@ iptables_allow_icmp_inbound:
   - "{{ all.ip_addresses['gcc']['cloud_net'] }}"
   - "{{ vaxtron_cluster.ip_addresses['foyer']['external'] }}"
   - "{{ hyperchicken_cluster.ip_addresses['portal']['external_unfiltered'] }}"
+  - "{{ lifter_cluster.ip_addresses['lt-portal']['external-v4'] }}"
   - "{{ nibbler_cluster.ip_addresses['tunnel']['vlan16'] }}"
   - "{{ talos_cluster.ip_addresses['reception']['vlan16'] }}"
   - "{{ wingedhelix_cluster.ip_addresses['wh-porch']['vlan16'] }}"
@@ -42,12 +43,14 @@ iptables_allow_icmp_inbound:
 iptables_allow_ssh_inbound:
   - "{{ vaxtron_cluster.ip_addresses['foyer']['external'] }}"
   - "{{ hyperchicken_cluster.ip_addresses['portal']['external_unfiltered'] }}"
+  - "{{ lifter_cluster.ip_addresses['lt-portal']['external-v4'] }}"
   - "{{ nibbler_cluster.ip_addresses['tunnel']['vlan16'] }}"
   - "{{ talos_cluster.ip_addresses['reception']['vlan16'] }}"
   - "{{ wingedhelix_cluster.ip_addresses['wh-porch']['vlan16'] }}"
   - "{{ betabarrel_cluster.ip_addresses['bb-porch']['vlan16'] }}"
   - "{{ copperfist_cluster.ip_addresses['cf-porch']['external'] }}"
 iptables_allow_ssh_outbound:
+  - "{{ lifter_cluster.ip_addresses['lt-portal']['external-v4'] }}"
   - "{{ hyperchicken_cluster.ip_addresses['portal']['external_unfiltered'] }}"
   - "{{ talos_cluster.ip_addresses['reception']['vlan16'] }}"
 iptables_allow_https_inbound:
