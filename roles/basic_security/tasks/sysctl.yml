@@ -127,4 +127,26 @@
     - ansible_facts['os_family'] == "RedHat"
     - ansible_facts['distribution_major_version'] >= "8"
   become: true
+
+- name: Modify sysctl kernel parameters on Azure VMs with a public IP right now.
+  ansible.posix.sysctl:
+    name: "{{ item.name }}"
+    value: "{{ item.value }}"
+    sysctl_set: true
+  loop:
+    #
+    # Azure VMs communicate with the public Internet via a load balancer using NAT (Network Address Translation),
+    # which is configured with a default time out of 240 seconds.
+    # Therefore the frequency of sending keep alive packets must be < 240 seconds
+    # or else inactive session will "freeze" due to the load balancer dropping the connection.
+    #
+    - name: net.ipv4.tcp_keepalive_time
+      value: 180
+  when:
+    - azure_flavor is defined
+    - host_networks | default([])
+      | selectattr('assign_floating_ip', 'defined')
+      | selectattr('assign_floating_ip', 'equalto', true)
+      | length >= 1
+  become: true
 ...
