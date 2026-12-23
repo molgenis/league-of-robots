@@ -31,6 +31,7 @@ slurm_qos_limit_fractions:
     user: 1
   interactive-short:
     user: 0.5
+modulejail_enforce: true
 repo_manager: 'pulp'
 os_distribution: 'alma9'
 os_minorversion: '.8'
